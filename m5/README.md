@@ -1,6 +1,6 @@
 # FMCG Demand Forecasting and Inventory Optimization using the M5 dataset
 
-[Live dashboard](https://i-suhas.github.io/portfolio/inventory/) · [Power BI Desktop project](../docs/M5-PowerBI.zip) · [Power BI instructions](../powerbi/README.md)
+[Inventory demo](https://i-suhas.github.io/portfolio/inventory/) · [Full dashboard](https://i-suhas.github.io/portfolio/inventory/analysis.html) · [Power BI Desktop project](../docs/M5-PowerBI.zip) · [Power BI instructions](../powerbi/README.md)
 
 ## Reproduce
 

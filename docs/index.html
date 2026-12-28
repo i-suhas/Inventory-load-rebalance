@@ -1,40 +1,82 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FMCG Demand Forecasting and Inventory Optimization | M5</title>
-<link rel="stylesheet" href="dashboard.css">
-<script defer src="dashboard.js"></script>
-<header><b>▥ &nbsp; M5 / RETAIL LAB</b><a href="M5-PowerBI.zip" download>↓ Power BI project</a></header>
+<meta name="description" content="Estimate weekly food sales with Walmart M5 data. Try a stock transfer between two California stores and see how it changes the order.">
+<title>Demand forecasting &amp; inventory | Suhas B M</title>
+<link rel="stylesheet" href="story.css">
+<script defer src="story.js"></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://i-suhas.github.io/portfolio/" aria-label="Suhas B M portfolio">SBM.</a>
+  <nav aria-label="Project demos">
+    <a href="./" aria-current="page">Inventory</a>
+    <a href="https://i-suhas.github.io/portfolio/demos/index.html#fraudgraph">FraudGraph</a>
+    <a href="https://i-suhas.github.io/portfolio/demos/index.html#rankforge">RankForge</a>
+    <a href="https://i-suhas.github.io/portfolio/demos/index.html#causallift">CausalLift</a>
+  </nav>
+  <a class="back" href="https://i-suhas.github.io/portfolio/#work">← Portfolio</a>
+</header>
 <main>
-<div class="top"><div><small>WALMART · HISTORICAL BACKTEST</small>
-<h1>FMCG demand &amp; inventory</h1></div>
-<div class="filters"><label>Food SKU<select id="item"><option value="">All 5 items</option></select></label>
-<label>Store<select id="store"><option value="">All 10 stores</option></select></label></div></div>
-<p>Weekly sales across California, Texas and Wisconsin. Forecasts use only information available before each week.</p>
-<div id="stats" aria-live="polite"></div>
-<section>
-<div class="top"><h2>Weekly sales <span>· units</span></h2><select id="model" aria-label="Forecast model"><option>LightGBM</option><option>XGBoost</option><option>Last week</option></select></div>
-<div class="legend"><b>━ Actual</b><i>┄ Forecast</i><span>▥ Final test</span></div>
-<div id="chart"></div>
-<div id="readout"></div>
-<input id="week" type="range" min="0" max="30" value="29" aria-label="Inspect week">
-<div class="axis"><span>26 Oct 2015</span><span>23 May 2016</span></div>
-</section>
-<div class="panels">
-<section><h2>Forecast errors</h2><p>26 validation weeks · 4 test weeks</p><div class="scroll"><table><thead><tr><th>Model</th><th>Validation<br>WAPE</th><th>Test<br>WAPE</th><th>Test<br>MAE</th></tr></thead><tbody id="errors"></tbody></table></div>
-<p id="note"></p><a href="weekly.csv" download>Download weekly results ↓</a></section>
-<section><h2>Safety stock</h2><p>One week starting 23 May 2016 · LightGBM</p>
-<label>Shortage cost per unit relative to excess cost<select id="penalty"><option>1</option><option>2</option><option>4</option><option selected>9</option><option>19</option></select></label>
-<div id="stock"></div><p id="why"></p><a href="policy.csv" download>Download stock targets ↓</a></section></div>
-<section>
-<div class="top"><h2>Transfer planner</h2><label>Assumed stock (% of last week’s sales)<input id="cover" type="number" min="0" max="300" value="110"></label></div>
-<p>Illustrative stock only. Transfers use surplus of the same SKU within a state. Store filters highlight matching routes in the full network.</p>
-<div id="routes"></div></section>
-<details><summary>Methods and limitations</summary><p>We selected the five highest-volume food SKUs in the 52 weeks before validation. Each Monday both tree models retrain on an expanding history. Last week’s sales provide the baseline. The first 26 forecast weeks select the model and calibrate buffers. The last four weeks evaluate that choice. Each subsequent fit uses the previous week’s observed sales.</p>
-<p>WAPE divides total absolute error by total observed sales. MAE averages absolute errors in units per store, SKU and week. The chart sums selected series. Errors are calculated before aggregation to avoid cancellation. Positive bias means overforecasting.</p>
-<p>Stock targets assume seven days of demand, instant transfers and no inbound stock. The buffer minimizes simulated shortage and excess cost on validation errors. Observed sales may understate demand during stockouts. No real inventory, cost savings or orders are represented.</p>
-<a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">M5 source</a> · <a href="https://github.com/i-suhas/Inventory-load-rebalance/tree/main/m5">Code &amp; methodology</a></details>
+  <div class="intro">
+    <div class="kicker">01 &nbsp;/&nbsp; Demand forecasting &amp; inventory</div>
+    <h1>Can we restock without buying more?</h1>
+    <p>A store is running low. Forecast next week’s sales, then check whether another store can cover the gap.</p>
+  </div>
+  <div class="line context"><span>California &nbsp;·&nbsp; Food item 252 &nbsp;·&nbsp; 23–29 May 2016</span><span>Walmart M5 sales &nbsp;·&nbsp; Simulated stock</span></div>
+  <p id="loading" role="status">Loading weekly sales…</p>
+  <section id="scene" hidden aria-label="Stock planning demo">
+    <div class="split">
+      <div class="panel">
+        <h2><span>1</span> Set the stock target</h2>
+        <div class="line caption"><span>Store 4 · Weekly units sold</span><span class="mint">Next week ↓</span></div>
+        <div id="history"></div>
+        <div class="line options">
+          <span>Safety stock</span>
+          <div class="switch" role="group" aria-label="Safety stock">
+            <button data-penalty="4" aria-pressed="false">Low</button>
+            <button data-penalty="9" aria-pressed="true">Medium</button>
+            <button data-penalty="19" aria-pressed="false">High</button>
+          </div>
+        </div>
+        <div class="equation" id="target"></div>
+      </div>
+      <div class="panel">
+        <h2><span>2</span> Check the other store</h2>
+        <div id="stores">
+          <div id="from"></div>
+          <div class="route" aria-hidden="true">
+            <b id="cargo"></b>
+            <svg viewBox="0 0 110 40" fill="none">
+              <path d="M1 33H107l-6-5m6 5-6 5" stroke="currentColor" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <g id="truck" stroke="#0e1c29" stroke-width="2" fill="currentColor" stroke-linejoin="round">
+                <path d="M2 6h26v20H2zM28 12h9l7 8v6H28z"/><path fill="#0e1c29" d="M32 15h4l4 5h-8z"/>
+                <circle cx="11" cy="27" r="4"/><circle cx="36" cy="27" r="4"/>
+              </g>
+            </svg>
+          </div>
+          <div id="to"></div>
+        </div>
+        <button id="move"></button>
+      </div>
+    </div>
+    <div class="outcome" role="status" aria-atomic="true" id="outcome"></div>
+  </section>
+  <details id="check" hidden>
+    <summary>How close was the forecast?</summary>
+    <div class="evidence">
+      <div><h3>Store 4 sold <strong id="actual"></strong> units</h3><p>Week of 16 May 2016 &nbsp;·&nbsp; Food item 252</p><div id="past"></div></div>
+      <div><h3>Across all 10 stores</h3><p id="benchmark"></p><a href="analysis.html">Explore all five products →</a></div>
+    </div>
+  </details>
 </main>
-<footer><a href="simulator/index.html">Original warehouse simulator</a><a href="https://i-suhas.github.io/portfolio/">Suhas B M · Portfolio</a></footer>
-</html>
+<footer>
+  <a href="analysis.html">Full forecast dashboard →</a>
+  <a href="M5-PowerBI.zip" download>Power BI project ↓</a>
+  <a href="simulator/index.html">Warehouse simulator</a>
+  <a href="https://github.com/i-suhas/Inventory-load-rebalance/tree/main/m5">View code →</a>
+</footer>
+<noscript>Turn on JavaScript to try the stock transfer.</noscript>
+</body></html>
