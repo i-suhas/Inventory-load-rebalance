@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory balance | Suhas B M</title>
+<link rel="stylesheet" href="inventory.css">
+<script defer src="inventory.js"></script>
+</head>
+<body>
+<header><strong><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7l11-5 11 5v12l-11 5-11-5zM2 7l11 5 11-5M13 12v12M7 5l11 5v5"/></svg> Inventory balance</strong><a href="https://github.com/i-suhas/Inventory-load-rebalance">GitHub ↗</a></header>
+<main>
+<div class="intro"><div><small>WAREHOUSE SIMULATOR</small>
+<h1>Rebalance stock</h1></div><button id="reset">Reset scenario</button></div>
+<p>Move surplus stock between four warehouses to cover seven days of demand and a three-day reserve.</p>
+<div class="controls">
+<label>Product<select id="product"></select></label>
+<label>Demand <output id="multiplier" for="demand"></output><input type="range" id="demand" min="50" max="150" step="5" value="100"></label>
+</div>
+<div id="stats" aria-live="polite"></div>
+<div class="panels">
+<section>
+<div class="row"><h2>Stock coverage</h2><div class="switch"><button aria-pressed="true" id="before">Before</button><button aria-pressed="false" id="after">After transfers</button></div></div>
+<p>Days of stock · The vertical line marks the 10-day target.</p>
+<div id="bars"></div>
+</section>
+<section>
+<h2>Replenishment plan</h2>
+<p>Prioritize the shortest supply first.</p>
+<div id="plan"></div>
+</section>
+</div>
+<details><summary>How the simulation works</summary>
+<p>These are illustrative stocks and sales rates based on the project's five product categories and warehouse demand multipliers. The slider scales daily demand. Coverage equals stock divided by daily demand. Critical means under 7 days, high under 10, medium under 14, and low at least 14.</p>
+<p>Each warehouse can receive stock from up to two sites holding more than 500 units. A site can send at most half its stock above 300, while retaining ten days of supply. Unfilled demand becomes a purchase recommendation, urgent if fewer than seven days remain. Orders can arrive in stages. The after view excludes purchases.</p>
+<p>This browser simulation uses fixed demand rates and a transfer rule. It does not call the Netlify forecast service, calculate shipping times or place real orders.</p>
+</details>
+</main>
+<footer>Sample data · Suhas B M <a href="https://i-suhas.github.io/portfolio/">Portfolio ↗</a></footer>
+</body>
+</html>

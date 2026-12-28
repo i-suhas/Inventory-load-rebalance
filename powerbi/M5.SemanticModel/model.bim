@@ -1,0 +1,148 @@
+{
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Store",
+            "dataType": "string",
+            "sourceColumn": "Store"
+          },
+          {
+            "name": "Item",
+            "dataType": "string",
+            "sourceColumn": "Item"
+          },
+          {
+            "name": "Week",
+            "dataType": "string",
+            "sourceColumn": "Week"
+          },
+          {
+            "name": "Units",
+            "dataType": "double",
+            "sourceColumn": "Units"
+          },
+          {
+            "name": "XGB",
+            "dataType": "double",
+            "sourceColumn": "XGB"
+          },
+          {
+            "name": "LGB",
+            "dataType": "double",
+            "sourceColumn": "LGB"
+          },
+          {
+            "name": "Baseline",
+            "dataType": "double",
+            "sourceColumn": "Baseline"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Actual sales",
+            "expression": "SUM(Sales[Units])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "LightGBM forecast",
+            "expression": "SUM(Sales[LGB])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "XGBoost forecast",
+            "expression": "SUM(Sales[XGB])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "LightGBM WAPE %",
+            "expression": "DIVIDE(SUMX(Sales, ABS(Sales[LGB] - Sales[Units])), [Actual sales])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "XGBoost WAPE %",
+            "expression": "DIVIDE(SUMX(Sales, ABS(Sales[XGB] - Sales[Units])), [Actual sales])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Naive WAPE %",
+            "expression": "DIVIDE(SUMX(Sales, ABS(Sales[Baseline] - Sales[Units])), [Actual sales])",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "LightGBM MAE",
+            "expression": "AVERAGEX(Sales, ABS(Sales[LGB] - Sales[Units]))",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Sales",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "Table.FromRecords(Json.Document(Binary.Decompress(Binary.FromText(\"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\", BinaryEncoding.Base64), Compression.Deflate)), type table [Store = text, Item = text, Week = text, Units = number, XGB = number, LGB = number, Baseline = number])"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Plan",
+        "columns": [
+          {
+            "name": "Store",
+            "dataType": "string",
+            "sourceColumn": "Store"
+          },
+          {
+            "name": "Item",
+            "dataType": "string",
+            "sourceColumn": "Item"
+          },
+          {
+            "name": "Demand",
+            "dataType": "double",
+            "sourceColumn": "Demand"
+          },
+          {
+            "name": "Buffer",
+            "dataType": "double",
+            "sourceColumn": "Buffer"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Next week",
+            "expression": "SUM(Plan[Demand])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Safety stock",
+            "expression": "SUM(Plan[Buffer])",
+            "formatString": "#,0.00"
+          },
+          {
+            "name": "Target units",
+            "expression": "SUMX(Plan, ROUNDUP(Plan[Demand], 0) + Plan[Buffer])",
+            "formatString": "#,0.00"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Plan",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "Table.FromRecords(Json.Document(Binary.Decompress(Binary.FromText(\"jZdNSxxBEIb/yjJnKbq++iO3RAl48qBgIMgiZL2ZgOgp5L+nvVlV024dHeGh35qn3un9+Xe7ff3zctq+HLbLr0fcLg7b9evp+f3v7zc3V7dHPpZR3h9fnZ4ff/+a/+BKgHU++fb29HR6mU8a/bs4WBKlSExQPoIQJZA4Q6qjwDAk1UCSDAmVoao9FFvU3Y/koAhhsEGVElCpSUkZYElaAyk1KdEGbEdV3NDvr3P5kBQIP6IUAykVD5Wgd3uoEVDpfM2QWjRhNx6Se33YoJ8j7cbzJKQObA4lI+d5OFMjECvCDmpXdI/qCmriCeY0D+nmFosBxX1JjakOELTZIik1JmzD+VR7znFP0gFktoVKTnEPGuK6QFpOcA8iQf/iak5wUrIknVqaN8c9J3gkFZdOk0XuSSwdirUp6bcnISpU85kiygke0jFCs+srOcNDOkXohtTi0qXmRJUBbfdqznBPauIkwAhKhavdzdt/N1eGhzfHCo0/m/fKcO3VTqk3QD1D2g0XSEJAJp3f35XhniSzm8RUSo3Xp13DPQnJXZ8o2eAexLN5h6mU3nKCe5Iy22/miJuSmxJ31yh+U1Z+hynhbJT62ZhWggfS7AHbTZTs8EAaM53ZXi5Zw5v1EgtUY5Ny1vDm0lXXTb4v14a7MxVvuMbvysJwS+p05khrw304ATVH8p+6teGO1MXd5TjuSmpM8ycKsK25eOdNpQvNS/G2kws3bwTNeFnThsdwaMLNG9jDfw==\", BinaryEncoding.Base64), Compression.Deflate)), type table [Store = text, Item = text, Demand = number, Buffer = number])"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

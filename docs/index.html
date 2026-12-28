@@ -1,41 +1,40 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inventory balance | Suhas B M</title>
-<link rel="stylesheet" href="inventory.css">
-<script defer src="inventory.js"></script>
-</head>
-<body>
-<header><strong><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7l11-5 11 5v12l-11 5-11-5zM2 7l11 5 11-5M13 12v12M7 5l11 5v5"/></svg> Inventory balance</strong><a href="https://github.com/i-suhas/Inventory-load-rebalance">GitHub ↗</a></header>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FMCG Demand Forecasting and Inventory Optimization | M5</title>
+<link rel="stylesheet" href="dashboard.css">
+<script defer src="dashboard.js"></script>
+<header><b>▥ &nbsp; M5 / RETAIL LAB</b><a href="M5-PowerBI.zip" download>↓ Power BI project</a></header>
 <main>
-<div class="intro"><div><small>WAREHOUSE SIMULATOR</small>
-<h1>Rebalance stock</h1></div><button id="reset">Reset scenario</button></div>
-<p>Move surplus stock between four warehouses to cover seven days of demand and a three-day reserve.</p>
-<div class="controls">
-<label>Product<select id="product"></select></label>
-<label>Demand <output id="multiplier" for="demand"></output><input type="range" id="demand" min="50" max="150" step="5" value="100"></label>
-</div>
+<div class="top"><div><small>WALMART · HISTORICAL BACKTEST</small>
+<h1>FMCG demand &amp; inventory</h1></div>
+<div class="filters"><label>Food SKU<select id="item"><option value="">All 5 items</option></select></label>
+<label>Store<select id="store"><option value="">All 10 stores</option></select></label></div></div>
+<p>Weekly sales across California, Texas and Wisconsin. Forecasts use only information available before each week.</p>
 <div id="stats" aria-live="polite"></div>
+<section>
+<div class="top"><h2>Weekly sales <span>· units</span></h2><select id="model" aria-label="Forecast model"><option>LightGBM</option><option>XGBoost</option><option>Last week</option></select></div>
+<div class="legend"><b>━ Actual</b><i>┄ Forecast</i><span>▥ Final test</span></div>
+<div id="chart"></div>
+<div id="readout"></div>
+<input id="week" type="range" min="0" max="30" value="29" aria-label="Inspect week">
+<div class="axis"><span>26 Oct 2015</span><span>23 May 2016</span></div>
+</section>
 <div class="panels">
+<section><h2>Forecast errors</h2><p>26 validation weeks · 4 test weeks</p><div class="scroll"><table><thead><tr><th>Model</th><th>Validation<br>WAPE</th><th>Test<br>WAPE</th><th>Test<br>MAE</th></tr></thead><tbody id="errors"></tbody></table></div>
+<p id="note"></p><a href="weekly.csv" download>Download weekly results ↓</a></section>
+<section><h2>Safety stock</h2><p>One week starting 23 May 2016 · LightGBM</p>
+<label>Shortage cost per unit relative to excess cost<select id="penalty"><option>1</option><option>2</option><option>4</option><option selected>9</option><option>19</option></select></label>
+<div id="stock"></div><p id="why"></p><a href="policy.csv" download>Download stock targets ↓</a></section></div>
 <section>
-<div class="row"><h2>Stock coverage</h2><div class="switch"><button aria-pressed="true" id="before">Before</button><button aria-pressed="false" id="after">After transfers</button></div></div>
-<p>Days of stock · The vertical line marks the 10-day target.</p>
-<div id="bars"></div>
-</section>
-<section>
-<h2>Replenishment plan</h2>
-<p>Prioritize the shortest supply first.</p>
-<div id="plan"></div>
-</section>
-</div>
-<details><summary>How the simulation works</summary>
-<p>These are illustrative stocks and sales rates based on the project's five product categories and warehouse demand multipliers. The slider scales daily demand. Coverage equals stock divided by daily demand. Critical means under 7 days, high under 10, medium under 14, and low at least 14.</p>
-<p>Each warehouse can receive stock from up to two sites holding more than 500 units. A site can send at most half its stock above 300, while retaining ten days of supply. Unfilled demand becomes a purchase recommendation, urgent if fewer than seven days remain. Orders can arrive in stages. The after view excludes purchases.</p>
-<p>This browser simulation uses fixed demand rates and a transfer rule. It does not call the Netlify forecast service, calculate shipping times or place real orders.</p>
-</details>
+<div class="top"><h2>Transfer planner</h2><label>Assumed stock (% of last week’s sales)<input id="cover" type="number" min="0" max="300" value="110"></label></div>
+<p>Illustrative stock only. Transfers use surplus of the same SKU within a state. Store filters highlight matching routes in the full network.</p>
+<div id="routes"></div></section>
+<details><summary>Methods and limitations</summary><p>We selected the five highest-volume food SKUs in the 52 weeks before validation. Each Monday both tree models retrain on an expanding history. Last week’s sales provide the baseline. The first 26 forecast weeks select the model and calibrate buffers. The last four weeks evaluate that choice. Each subsequent fit uses the previous week’s observed sales.</p>
+<p>WAPE divides total absolute error by total observed sales. MAE averages absolute errors in units per store, SKU and week. The chart sums selected series. Errors are calculated before aggregation to avoid cancellation. Positive bias means overforecasting.</p>
+<p>Stock targets assume seven days of demand, instant transfers and no inbound stock. The buffer minimizes simulated shortage and excess cost on validation errors. Observed sales may understate demand during stockouts. No real inventory, cost savings or orders are represented.</p>
+<a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">M5 source</a> · <a href="https://github.com/i-suhas/Inventory-load-rebalance/tree/main/m5">Code &amp; methodology</a></details>
 </main>
-<footer>Sample data · Suhas B M <a href="https://i-suhas.github.io/portfolio/">Portfolio ↗</a></footer>
-</body>
+<footer><a href="simulator/index.html">Original warehouse simulator</a><a href="https://i-suhas.github.io/portfolio/">Suhas B M · Portfolio</a></footer>
 </html>

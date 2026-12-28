@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#293447;--mint:#72e5bf;--dim:#aabbd1;--gold:#ffc187}
+body{background:#090f19;color:#eff5fd;margin:auto;width:min(1100px,92%);font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.top,.filters,.legend,.axis,.route{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:20px 0;border-bottom:1px solid var(--line);font-size:14px}
+header b,small{letter-spacing:1.5px}main{margin-top:32px}
+h1,h2{margin:0;letter-spacing:-.045em;font-size:clamp(29px,4vw,44px);font-weight:600}
+h2{font-size:21px}p,span,label,th{color:var(--dim)}
+p{margin:8px 0 16px}
+a,b,small,summary{color:var(--mint)}a{text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+select,input,summary{cursor:pointer;font:inherit;accent-color:var(--mint)}
+select,input[type=number]{font-size:14px;display:block;background:#121f30;color:white;border:1px solid #455367;border-radius:8px;padding:8px;margin-top:4px}
+input[type=range]{width:100%;margin:10px 0 0}label,.axis{font-size:13px}
+#stats,.panels{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#stats{border-top:1px solid var(--line);padding:18px 0 22px;font-size:14px}
+#stats strong{font-size:clamp(22px,3vw,32px);display:block;font-weight:500}
+.panels{grid-template-columns:repeat(2,minmax(0,1fr))}
+section{background:#101a28;padding:22px;border-radius:16px;border:1px solid var(--line);margin-bottom:16px;min-width:0}
+.legend{justify-content:flex-start;gap:20px;font-size:13px}
+i{color:var(--gold);font-style:normal}
+#chart svg{display:block;width:100%}
+#readout,.route,table,#stock{font-size:14px}
+#stock{margin-top:20px}#stock b{font-size:23px}
+table{border-collapse:collapse;width:100%}
+.scroll{overflow:auto}
+th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;font-weight:500}
+.route{border-top:1px solid var(--line);padding:9px 0}
+details{padding:12px 0 24px;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.panels{display:block}#stats{grid-template-columns:1fr 1fr}section{padding:15px}body{font-size:14px}.legend{margin-top:8px;gap:10px}table{font-size:12px}header,footer{font-size:12px}.filters{width:100%;justify-content:flex-start}#readout{font-size:12px}}

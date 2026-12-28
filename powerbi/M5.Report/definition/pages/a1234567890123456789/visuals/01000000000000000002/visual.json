@@ -1,0 +1,36 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "01000000000000000002",
+  "position": {
+    "x": 10,
+    "y": 360,
+    "width": 190,
+    "height": 350,
+    "z": 2,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales"
+                    }
+                  },
+                  "Property": "Store"
+                }
+              },
+              "queryRef": "Sales.Store"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

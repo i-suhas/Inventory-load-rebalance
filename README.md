@@ -1,16 +1,14 @@
-# Intelligent Inventory Rebalancing System V2
+# FMCG Demand Forecasting and Inventory Optimization using the M5 dataset
 
-A mini enterprise AI platform for supply chain intelligence. Predicts demand, detects stockout risk, and auto-generates optimized transfer/procurement recommendations across multiple warehouses.
+[Open dashboard](https://i-suhas.github.io/portfolio/inventory/) · [Training, results and validation](m5/README.md) · [Power BI project](https://i-suhas.github.io/portfolio/inventory/M5-PowerBI.zip) · [Original simulator](https://i-suhas.github.io/portfolio/inventory/simulator/)
 
-## GitHub Pages simulator
+Compare XGBoost and LightGBM against a last-week baseline on real Walmart M5 food sales. Explore weekly forecast errors for five products and ten stores, set the shortage penalty and simulate stock transfers. The live dashboard runs on GitHub Pages from a published snapshot.
 
-[Open the interactive inventory demo](https://i-suhas.github.io/portfolio/inventory/)
+Serve locally with `python -m http.server 8000 --directory docs`. For independent Pages hosting, select main and /docs in Settings → Pages. The portfolio deployment uses a separate copy of docs/ under inventory/.
 
-Select one of five products, adjust demand and compare warehouse coverage before and after transfers. The demo uses illustrative inventory and fixed demand rates. It runs entirely in the browser, independently of the Netlify app and Python training workspace.
+## Original Netlify application
 
-To preview locally, run `python -m http.server 8000 --directory docs` and open http://localhost:8000/.
-
-To publish the simulator directly from this repository, open **Settings → Pages → Deploy from a branch**, select **main** and **/docs**, then save. Once deployed, the repository address will be https://i-suhas.github.io/Inventory-load-rebalance/. The portfolio hosts a separate copy of the three files in `docs/` under `inventory/`.
+The full-stack application below runs separately from the M5 dashboard.
 
 ## Key Technologies
 
