@@ -2,6 +2,16 @@
 
 A mini enterprise AI platform for supply chain intelligence. Predicts demand, detects stockout risk, and auto-generates optimized transfer/procurement recommendations across multiple warehouses.
 
+## GitHub Pages simulator
+
+[Open the interactive inventory demo](https://i-suhas.github.io/portfolio/inventory/)
+
+Select one of five products, adjust demand and compare warehouse coverage before and after transfers. The demo uses illustrative inventory and fixed demand rates. It runs entirely in the browser, independently of the Netlify app and Python training workspace.
+
+To preview locally, run `python -m http.server 8000 --directory docs` and open http://localhost:8000/.
+
+To publish the simulator directly from this repository, open **Settings → Pages → Deploy from a branch**, select **main** and **/docs**, then save. Once deployed, the repository address will be https://i-suhas.github.io/Inventory-load-rebalance/. The portfolio hosts a separate copy of the three files in `docs/` under `inventory/`.
+
 ## Key Technologies
 
 | Layer | Technology |
